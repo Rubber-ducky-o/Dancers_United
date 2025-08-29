@@ -1,10 +1,9 @@
-
 import cv2
 import time
 import numpy as np
 
 class Camera_access:
-    def camera(self):
+    def camera(self,landmarker):
         cap = cv2.VideoCapture(0)
         prev_frame = 0
         next_frame = 0
@@ -15,11 +14,15 @@ class Camera_access:
 
         while True:
             ret, frame = cap.read()
+
             if not ret:
                 print('Could not read frame')
                 break
+
             video_output = frame
+            RGB = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             Inverted = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
             font = cv2.FONT_HERSHEY_SIMPLEX
             next_frame = time.time()
 
@@ -29,9 +32,10 @@ class Camera_access:
             prev_frame = next_frame
             cv2.putText(video_output, fps,(7,70), font, 1, (100,255,0),1,cv2.LINE_AA)
             cv2.imshow('Video',video_output)
-            cv2.imshow('Inverted',Inverted)
+            #cv2.imshow('Inverted',Inverted)
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
+
         cap.release()
         cv2.destroyAllWindows()
 
