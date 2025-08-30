@@ -1,6 +1,8 @@
 import os
 import mediapipe as mp
 from mediapipe.python.solutions.pose import PoseLandmark
+from mediapipe.framework.formats import landmark_pb2
+from Drawing_landmarks import Drawing_landmarks
 
 import OpenCV
 from OpenCV import Camera_access
@@ -23,8 +25,14 @@ class Pose_Estimation:
         options = self.PoseLandmarkerOptions(
             base_options = self.BaseOptions(model_asset_path = absolute_path),
             running_mode = self.VisionRunningMode.LIVE_STREAM,
+            output_segmentation_masks = True
         )
+        detector = mp.tasks.vision.PoseLandmarker.create_from_options(options)
+        detection_result = detector.detect(
+        )
+        drawing_video = Drawing_landmarks.draw_landmarks_on_image(
 
+        )
         with self.PoseLandmarker.create_from_options(options) as landmarker:
             Cam = Camera_access()
             Cam.camera(landmarker)
