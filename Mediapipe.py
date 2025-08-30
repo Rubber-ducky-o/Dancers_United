@@ -1,42 +1,40 @@
 import os
 import mediapipe as mp
-from mediapipe.python.solutions.pose import PoseLandmark
-from mediapipe.framework.formats import landmark_pb2
-from Drawing_landmarks import Drawing_landmarks
 
-import OpenCV
 from OpenCV import Camera_access
 
 file_name = 'pose_landmarker_lite.task'
 absolute_path = os.path.abspath(file_name)
 
 class Pose_Estimation:
+    #ALL ATTRIBUTES/METHODS#
     def __init__(self):
         self.BaseOptions = mp.tasks.BaseOptions
         self.PoseLandmarker = mp.tasks.vision.PoseLandmarker
         self.PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
-        self.VisionRunningMode = mp.tasks.vision.RunningMode
+        self.VisionRunningMode = mp.tasks.vision.RunningMode.LIVE_STREAM
 
-    def call_back(self, result: mp.tasks.vision.PoseLandmarkerResult):
+
+    #FUNCTION THAT CALLS RESULTS#
+    @staticmethod
+    def call_back_func(result: mp.tasks.vision.PoseLandmarkerResult):
         print(f'Pose Landmark Result{result}')
 
-    def Mediapipe(self):
+
+    def Mediapipe(self,call_back):
 
         options = self.PoseLandmarkerOptions(
             base_options = self.BaseOptions(model_asset_path = absolute_path),
-            running_mode = self.VisionRunningMode.LIVE_STREAM,
-            output_segmentation_masks = True
+            running_mode = self.VisionRunningMode,
+            output_segmentation_masks = True,
+            result_callback = call_back
         )
         detector = mp.tasks.vision.PoseLandmarker.create_from_options(options)
-        detection_result = detector.detect(
-        )
-        drawing_video = Drawing_landmarks.draw_landmarks_on_image(
 
-        )
         with self.PoseLandmarker.create_from_options(options) as landmarker:
             Cam = Camera_access()
-            Cam.camera(landmarker)
+            Cam.camera(landmarker,mp.tasks.vision.PoseLandmarkerResult)
 
 if __name__ == '__main__':
     Pose = Pose_Estimation()
-    Pose.Mediapipe()
+    Pose.Mediapipe(Pose.call_back_func)

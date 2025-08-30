@@ -1,13 +1,11 @@
 from mediapipe import solutions
 from mediapipe.framework.formats import landmark_pb2
-import Mediapipe
-from mediapipe.tasks.python.components.containers import NormalizedLandmark
 import numpy as np
 
 
 class Drawing_landmarks:
-
-    def draw_landmarks_on_image(self, image, detection_result):
+    @staticmethod
+    def draw_landmarks_on_image(image, detection_result):
         pose_landmarkings = detection_result.pose_landmarks
         video = np.copy(image)
 
