@@ -1,9 +1,7 @@
 import cv2
 import time
 import Drawing_landmarks
-import numpy as np
 import mediapipe as mp
-from abc import ABC, abstractmethod
 
 class Camera_access:
 
