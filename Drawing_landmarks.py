@@ -6,11 +6,12 @@ import numpy as np
 class Drawing_landmarks:
     @staticmethod
     def draw_landmarks_on_image(image, detection_result):
-        pose_landmarkings = getattr(detection_result, 'pose_landmarks',None)
-        if not pose_landmarkings:
-            return image
 
         video = np.copy(image)
+        pose_landmarkings = getattr(detection_result, 'pose_landmarks',None)
+
+        if not pose_landmarkings:
+            return image
 
         for x in range(len(pose_landmarkings)):
             pose_landmarks = pose_landmarkings[x]

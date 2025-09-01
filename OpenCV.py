@@ -13,7 +13,7 @@ class Camera_access:
         font = cv2.FONT_HERSHEY_SIMPLEX
         next_frame = time.time()
         fps = 1 / (next_frame - prev_time)
-        fps = str(int(fps))
+        fps = f'FPS: {str(int(fps))}'
         cv2.putText(video_output, fps, (7, 70), font, 1, (100, 255, 0), 1, cv2.LINE_AA)
         return next_frame
 
@@ -40,9 +40,10 @@ class Camera_access:
 
             if landmarker is not None:
                 landmarker.detect_async(RGB_FRAME, Timing)
+                resulted_points = returned_callback()
                 try:
                     annotated_image = Drawing_landmarks.Drawing_landmarks.draw_landmarks_on_image(
-                        frame, returned_callback)
+                        frame, resulted_points)
                 except Exception as e:
                     print(f'Error at {e}')
 

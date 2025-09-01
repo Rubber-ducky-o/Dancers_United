@@ -15,28 +15,28 @@ class Pose_Estimation:
         self.VisionRunningMode = mp.tasks.vision.RunningMode.LIVE_STREAM
         self.latest_result = None
 
-    #FUNCTION THAT CALLS RESULTS#
-
     def call_back_func(self, result: mp.tasks.vision.PoseLandmarkerResult,output_image: mp.Image, timestamp_ms: int):
-        print(f'Pose Landmark Result{result}')
+        #DEBUG:print(f'Pose Landmark Result{result}')#
+
         self.latest_result = result
 
     def get_last_result(self):
         return self.latest_result
 
-    def Mediapipe(self,call_back):
+    def Mediapipe(self):
         options = self.PoseLandmarkerOptions(
             base_options = self.BaseOptions(model_asset_path = absolute_path),
             running_mode = self.VisionRunningMode,
             output_segmentation_masks = True,
-            result_callback = call_back
+            result_callback = self.call_back_func
         )
-        detector = mp.tasks.vision.PoseLandmarker.create_from_options(options)
+        return self.PoseLandmarker.create_from_options(options)
 
-        with self.PoseLandmarker.create_from_options(options) as landmarker:
+    def run(self):
+        with self.Mediapipe() as landmarker:
             Cam = Camera_access()
-            Cam.camera(landmarker,mp.tasks.vision.PoseLandmarkerResult)
+            Cam.camera(landmarker,self.get_last_result)
 
 if __name__ == '__main__':
     Pose = Pose_Estimation()
-    Pose.Mediapipe(Pose.call_back_func)
+    Pose.run()
